@@ -16,6 +16,11 @@ Optional:
     - remote_subnet_names
     - triggers
     - use_remote_gateways
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -32,6 +37,12 @@ EOT
     remote_subnet_names                    = optional(list(string))
     triggers                               = optional(map(string))
     use_remote_gateways                    = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

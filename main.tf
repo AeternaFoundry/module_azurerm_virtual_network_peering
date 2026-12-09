@@ -14,5 +14,15 @@ resource "azurerm_virtual_network_peering" "virtual_network_peerings" {
   remote_subnet_names                    = each.value.remote_subnet_names
   triggers                               = each.value.triggers
   use_remote_gateways                    = each.value.use_remote_gateways
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
