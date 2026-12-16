@@ -79,6 +79,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.virtual_network_peerings : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.remote_virtual_network_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.virtual_network_peerings : (
         v.local_subnet_names == null || (alltrue([for x in v.local_subnet_names : length(x) > 0]))
       )
     ])
@@ -92,6 +100,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
